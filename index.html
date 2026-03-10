@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家庭での生活状況</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="formArea">
+    <h1>家庭での生活状況</h1>
+    <p class="subtitle">園に提出する情報を入力してください。（4・5歳児用）</p>
+
+    <form id="karteForm">
+      <div class="required-note">* は必須項目です</div>
+
+      <fieldset>
+        <legend>基本情報・発育</legend>
+        <label class="required">所属園：</label>
+        <select id="schoolName" required>
+          <option value="">選択してください</option>
+          <option value="成羽こども園">成羽こども園</option>
+          <option value="高梁保育園">高梁保育園</option>
+        </select>
+
+        <label class="required">園児の名前：</label>
+        <input type="text" id="childName" placeholder="例：高梁 太郎" required>
+
+        <label class="required">園児の名前（ふりがな）：</label>
+        <input type="text" id="childNameKana" placeholder="例：たかはし たろう" required>
+
+        <label class="required">生年月日：</label>
+        <div class="flex-row">
+          <select id="birthYear" class="short" required><option value="">--</option></select> 年
+          <select id="birthMonth" class="short" required><option value="">--</option></select> 月
+          <select id="birthDay" class="short" required><option value="">--</option></select> 日
+        </div>
+
+        <label class="required">主な育児者（複数選択可）：</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="caregiver" value="父">父</label>
+          <label><input type="checkbox" name="caregiver" value="母">母</label>
+          <label><input type="checkbox" name="caregiver" value="祖父">祖父</label>
+          <label><input type="checkbox" name="caregiver" value="祖母">祖母</label>
+        </div>
+        <div class="flex-row" style="margin-top: 5px;">
+          その他：<input type="text" id="caregiverOther" class="flex-expand" placeholder="例：おじ、ベビーシッター">
+        </div>
+
+        <label class="required">呼び名：</label>
+        <input type="text" id="nickname" placeholder="例：たろちゃん" required>
+
+        <label class="required">首のすわり：</label>
+        <div class="flex-row">
+          <select id="neckYear" class="short">
+            <option value="">--</option>
+            <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select> 歳
+          <select id="neckMonth" class="short">
+            <option value="">--</option>
+            <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
+            <option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option>
+          </select> ヶ月
+        </div>
+        <div class="checkbox-group" style="margin-top: 5px;">
+          <label><input type="checkbox" id="neckNotYet" value="まだすわっていない">まだすわっていない</label>
+          <label><input type="checkbox" id="neckUnknown" value="覚えていない・わからない">覚えていない・わからない</label>
+        </div>
+
+        <label class="required">歩き始め：</label>
+        <div class="flex-row">
+          <select id="walkYear" class="short">
+            <option value="">--</option>
+            <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select> 歳
+          <select id="walkMonth" class="short">
+            <option value="">--</option>
+            <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
+            <option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option>
+          </select> ヶ月
+        </div>
+        <div class="checkbox-group" style="margin-top: 5px;">
+          <label><input type="checkbox" id="walkNotYet" value="まだ歩いていない">まだ歩いていない</label>
+          <label><input type="checkbox" id="walkUnknown" value="覚えていない・わからない">覚えていない・わからない</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>食事</legend>
+        <label class="required">食べ方（複数選択可）：</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="eatStyle" value="一人で食べる">一人で食べる</label>
+          <label><input type="checkbox" name="eatStyle" value="スプーンで食べる">スプーンで食べる</label>
+          <label><input type="checkbox" name="eatStyle" value="箸で食べる">箸で食べる</label>
+          <label><input type="checkbox" name="eatStyle" value="落ち着いて食べる">落ち着いて食べる</label>
+          <label><input type="checkbox" name="eatStyle" value="規則的に食べる">規則的に食べる</label>
+          <label><input type="checkbox" name="eatStyle" value="食べない" id="eatStyleNone">食べない</label>
+        </div>
+
+        <label class="required">朝食・食事の量：</label>
+        <div class="flex-row">
+          朝食：
+          <label><input type="radio" name="breakfast" value="食べる" required>食べる</label>
+          <label><input type="radio" name="breakfast" value="食べない">食べない</label>
+        </div>
+        <div class="flex-row" style="margin-top: 10px;">
+          量：
+          <label><input type="radio" name="mealAmount" value="多い" required>多い</label>
+          <label><input type="radio" name="mealAmount" value="普通">普通</label>
+          <label><input type="radio" name="mealAmount" value="少ない">少ない</label>
+        </div>
+
+        <label>好き嫌いがある場合（嫌いなもの）：</label>
+        <div class="flex-row">
+          <input type="text" id="dislikes" class="flex-expand" placeholder="例：ピーマン、牛乳">
+        </div>
+        
+        <label>その他（食事について）：</label>
+        <div class="flex-row">
+          <input type="text" id="mealOther" class="flex-expand" placeholder="特記事項があればご記入ください">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>睡眠</legend>
+        <label class="required">起きる時間・寝る時間：</label>
+        <div class="flex-row">
+          起きる時間：
+          <select id="wakeTime" style="width: 180px; flex-shrink: 0;" required>
+            <option value="">選択してください</option>
+          </select> 頃
+        </div>
+        <div class="flex-row" style="margin-top: 10px;">
+          寝る時間：
+          <select id="sleepTime" style="width: 180px; flex-shrink: 0;" required>
+            <option value="">選択してください</option>
+          </select> 頃
+        </div>
+        
+        <label class="required">昼寝と寝る時の付き添い：</label>
+        <div class="flex-row">
+          昼寝：
+          <select id="napTime" style="width: 180px; flex-shrink: 0;" required>
+            <option value="">選択してください</option>
+            <option value="しない">しない</option>
+            <option value="30分くらい">30分くらい</option>
+            <option value="1時間くらい">1時間くらい</option>
+            <option value="1時間半くらい">1時間半くらい</option>
+            <option value="2時間くらい">2時間くらい</option>
+            <option value="2時間半以上">2時間半以上</option>
+          </select>
+        </div>
+        <div class="flex-row" style="margin-top: 10px;">
+          誰と寝るか：
+          <select id="sleepWithSelect" style="width: 180px; flex-shrink: 0;" required>
+            <option value="">選択してください</option>
+            <option value="一人で寝る">一人で寝る</option>
+            <option value="母と寝る">母と寝る</option>
+            <option value="父と寝る">父と寝る</option>
+            <option value="その他">その他</option>
+          </select>
+          <input type="text" id="sleepWithOther" class="flex-expand" placeholder="例：祖母" disabled>
+        </div>
+
+        <label>睡眠の様子（複数選択可）：</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="sleepStyle" value="機嫌よく起きる">機嫌よく起きる</label>
+          <label><input type="checkbox" name="sleepStyle" value="夜泣きをする">夜泣きをする</label>
+          <label><input type="checkbox" name="sleepStyle" value="寝つきが良い">寝つきが良い</label>
+          <label><input type="checkbox" name="sleepStyle" value="寝つきが悪い">寝つきが悪い</label>
+        </div>
+
+        <label>寝る時の癖：</label>
+        <div class="flex-row">
+          <input type="text" id="sleepHabit" class="flex-expand" placeholder="例：タオルケットを噛む、指しゃぶり">
+        </div>
+        <label>その他（睡眠について）：</label>
+        <div class="flex-row">
+          <input type="text" id="sleepOther" class="flex-expand" placeholder="特記事項があればご記入ください">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>排泄</legend>
+        <label class="required">紙パンツ（オムツ）の使用：</label>
+        <div class="radio-group">
+          <label><input type="radio" name="diaper" value="使用していない" required>使用していない</label>
+          <label><input type="radio" name="diaper" value="常時">常時</label>
+          <label><input type="radio" name="diaper" value="時々">時々</label>
+          <label><input type="radio" name="diaper" value="夜だけ">夜だけ</label>
+        </div>
+
+        <label class="required">排泄の様子（複数選択可）：</label>
+        <div class="checkbox-column">
+          <label><input type="checkbox" name="toiletStyle" value="出た後に知らせる">出た後に知らせる</label>
+          <label><input type="checkbox" name="toiletStyle" value="事前に知らせる">事前に知らせる</label>
+          <label><input type="checkbox" name="toiletStyle" value="誘えばトイレでできる">誘えばトイレでできる</label>
+          <label><input type="checkbox" name="toiletStyle" value="一人でトイレに行ける">一人でトイレに行ける</label>
+          <label><input type="checkbox" name="toiletStyle" value="後始末（拭くなど）も一人でできる">後始末も一人でできる</label>
+          <label><input type="checkbox" name="toiletStyle" value="時々失敗する">時々失敗する（おもらし）</label>
+        </div>
+
+        <label class="required">おねしょ：</label>
+        <div class="radio-group">
+          <label><input type="radio" name="bedwetting" value="でない" required>でない</label>
+          <label><input type="radio" name="bedwetting" value="時々">時々</label>
+          <label><input type="radio" name="bedwetting" value="でる">でる</label>
+        </div>
+
+        <label class="required">大便・便秘：</label>
+        <div class="flex-row">
+          大便：1日 
+          <select id="poopCount" class="short" required>
+            <option value="">--</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4回以上">4回以上</option>
+          </select> 回
+        </div>
+        <div class="flex-row" style="margin-top: 10px;">
+          便秘：
+          <label><input type="radio" name="constipation" value="しない" required>しない</label>
+          <label><input type="radio" name="constipation" value="する">する</label>
+          ( <select id="constipationDays" class="short" disabled>
+              <option value="">--</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5日以上">5日以上</option>
+            </select> 日に一回 )
+        </div>
+        
+        <label>その他（排泄について）：</label>
+        <div class="flex-row">
+          <input type="text" id="toiletOther" class="flex-expand" placeholder="特記事項があればご記入ください">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>着脱・清潔</legend>
+        <label class="required">衣服の着脱：</label>
+        <div class="radio-group">
+          <label><input type="radio" name="clothes" value="自分でできる" required>自分でできる</label>
+          <label><input type="radio" name="clothes" value="手伝えばできる">手伝えばできる</label>
+        </div>
+        
+        <label>着脱の様子（複数選択可）：</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="clothesStyle" value="服がたためる">服がたためる</label>
+          <label><input type="checkbox" name="clothesStyle" value="ボタンかけができる">ボタンかけができる</label>
+        </div>
+
+        <label>清潔習慣（複数選択可）：</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="cleanStyle" value="手洗いをする">手洗いをする</label>
+          <label><input type="checkbox" name="cleanStyle" value="うがいができる">うがいができる</label>
+          <label><input type="checkbox" name="cleanStyle" value="鼻をかむことができる">鼻をかむことができる</label>
+          <label><input type="checkbox" name="cleanStyle" value="鼻水の始末ができる">鼻水の始末ができる</label>
+        </div>
+
+        <label class="required">歯磨き：</label>
+        <div class="radio-group">
+          <label><input type="radio" name="teeth" value="している" required>している</label>
+          <label><input type="radio" name="teeth" value="していない">していない</label>
+        </div>
+
+        <label>その他（着脱・清潔について）：</label>
+        <div class="flex-row">
+          <input type="text" id="cleanOther" class="flex-expand" placeholder="特記事項があればご記入ください">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>言葉</legend>
+        <label class="required">言葉の様子（複数選択可）：</label>
+        <div class="checkbox-column">
+          <label><input type="checkbox" name="wordStyle" value="挨拶ができる">挨拶ができる</label>
+          <label><input type="checkbox" name="wordStyle" value="普通に話せる">普通に話せる</label>
+          <label><input type="checkbox" name="wordStyle" value="自分の思いが言える">自分の思いが言える</label>
+          <label><input type="checkbox" name="wordStyle" value="人の話が理解できる">人の話が理解できる</label>
+        </div>
+        
+        <label>その他（言葉について）：</label>
+        <div class="flex-row">
+          <input type="text" id="wordOther" class="flex-expand" placeholder="特記事項があればご記入ください">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>遊び</legend>
+        <label class="required">遊び環境：</label>
+        <div class="flex-row">
+          安全な遊び場：
+          <label><input type="radio" name="playground" value="ある" required>ある</label>
+          <label><input type="radio" name="playground" value="ない">ない</label>
+        </div>
+        <div class="flex-row" style="margin-top: 10px;">
+          近所に友だちが：
+          <label><input type="radio" name="friends" value="いる" required>いる</label>
+          <label><input type="radio" name="friends" value="いない">いない</label>
+        </div>
+
+        <label class="required">遊び方（複数選択可）：</label>
+        <div class="checkbox-column">
+          <label><input type="checkbox" name="playStyle" value="一人で遊ぶ">一人で遊ぶ</label>
+          <label><input type="checkbox" name="playStyle" value="友だちと遊ぶ">友だちと遊ぶ</label>
+          <label><input type="checkbox" name="playStyle" value="家族と遊ぶ">家族と遊ぶ</label>
+          <label><input type="checkbox" name="playStyle" value="活発に遊ぶ">活発に遊ぶ</label>
+          <label><input type="checkbox" name="playStyle" value="集中してひとつの遊びができる">集中してひとつの遊びができる</label>
+        </div>
+
+        <label class="required">遊んだ後の片付け：</label>
+        <div class="radio-group">
+          <label><input type="radio" name="cleanup" value="できる" required>できる</label>
+          <label><input type="radio" name="cleanup" value="言葉がけをすればできる">言葉がけをすればできる</label>
+          <label><input type="radio" name="cleanup" value="できない">できない</label>
+        </div>
+
+        <label>好きな遊び：</label>
+        <div class="flex-row">
+          戸外：<input type="text" id="playOutdoor" class="flex-expand" placeholder="例：鬼ごっこ、砂場">
+        </div>
+        <div class="flex-row">
+          室内：<input type="text" id="playIndoor" class="flex-expand" placeholder="例：ブロック、お絵かき">
+        </div>
+
+        <label>その他（遊びについて）：</label>
+        <div class="flex-row">
+          <input type="text" id="playOther" class="flex-expand" placeholder="特記事項があればご記入ください">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>アレルギーについて</legend>
+        <label class="required">アレルギー有無：</label>
+        <div class="radio-group">
+          <label><input type="radio" name="allergy" value="無" required>無</label>
+          <label><input type="radio" name="allergy" value="有">有</label>
+        </div>
+        
+        <label>有の場合（詳しく記入）：</label>
+        <div class="flex-row">
+          <input type="text" id="allergyDetail" class="flex-expand" placeholder="例：卵アレルギー（完全除去）" disabled>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>保護者から</legend>
+        <label>子どもさんの性格、育児に関して気を付けていること：</label>
+        <p class="subtitle" style="text-align: left; margin-top: 0; margin-bottom: 10px;">体質、言葉、遊び、行動面等をお書きください。</p>
+        <textarea id="parentNotes" rows="5" class="flex-expand" placeholder="ありのままの姿をご記入ください"></textarea>
+      </fieldset>
+
+      <button type="button" id="submitBtn">PDF（レポート）を作成して保存</button>
+    </form>
+  </div>
+
+  <div id="printArea">
+    <div class="print-header">
+      <h2 class="print-title">家庭での生活状況 <span class="print-subtitle">（4・5歳児用）</span></h2>
+      <div class="print-meta">
+        <span id="p-school" class="p-school-name"></span>
+        <span>作成日：<span id="p-today"></span></span>
+      </div>
+    </div>
+
+    <table class="print-table basic-info">
+      <tr>
+        <th style="width: 15%;">園児名</th>
+        <td style="width: 35%;"><span id="p-name" class="bold-text"></span>（<span id="p-kana"></span>）</td>
+        <th style="width: 15%;">生年月日</th>
+        <td style="width: 35%;"><span id="p-birth"></span></td>
+      </tr>
+      <tr>
+        <th>主な育児者</th>
+        <td><span id="p-caregivers"></span></td>
+        <th>呼び名</th>
+        <td><span id="p-nickname"></span></td>
+      </tr>
+      <tr>
+        <th>首のすわり</th>
+        <td><span id="p-neck"></span></td>
+        <th>歩き始め</th>
+        <td><span id="p-walk"></span></td>
+      </tr>
+    </table>
+
+    <div class="print-columns">
+      <div class="print-col">
+        <table class="print-table print-table-fixed">
+          <tr><th colspan="2" class="section-title">食事</th></tr>
+          <tr><td class="col-label">食べ方</td><td id="p-eatStyle"></td></tr>
+          <tr><td class="col-label">朝食 / 量</td><td id="p-breakfast"></td></tr>
+          <tr><td class="col-label">好き嫌い</td><td id="p-dislikes"></td></tr>
+          <tr><td class="col-label">その他</td><td id="p-mealOther"></td></tr>
+        </table>
+
+        <table class="print-table print-table-fixed">
+          <tr><th colspan="2" class="section-title">睡眠</th></tr>
+          <tr><td class="col-label">起床 / 就寝</td><td id="p-sleepTime"></td></tr>
+          <tr><td class="col-label">昼寝 / 付添い</td><td id="p-nap"></td></tr>
+          <tr><td class="col-label">睡眠の様子</td><td id="p-sleepStyle"></td></tr>
+          <tr><td class="col-label">寝る時の癖</td><td id="p-sleepHabit"></td></tr>
+          <tr><td class="col-label">その他</td><td id="p-sleepOther"></td></tr>
+        </table>
+
+        <table class="print-table print-table-fixed">
+          <tr><th colspan="2" class="section-title">排泄</th></tr>
+          <tr><td class="col-label">オムツ</td><td id="p-diaper"></td></tr>
+          <tr><td class="col-label">排泄の様子</td><td id="p-toiletStyle"></td></tr>
+          <tr><td class="col-label">おねしょ</td><td id="p-bedwetting"></td></tr>
+          <tr><td class="col-label">大便 / 便秘</td><td id="p-poop"></td></tr>
+          <tr><td class="col-label">その他</td><td id="p-toiletOther"></td></tr>
+        </table>
+      </div>
+
+      <div class="print-col">
+        <table class="print-table print-table-fixed">
+          <tr><th colspan="2" class="section-title">着脱・清潔</th></tr>
+          <tr><td class="col-label">衣服の着脱</td><td id="p-clothes"></td></tr>
+          <tr><td class="col-label">着脱の様子</td><td id="p-clothesStyle"></td></tr>
+          <tr><td class="col-label">清潔習慣</td><td id="p-cleanStyle"></td></tr>
+          <tr><td class="col-label">歯磨き</td><td id="p-teeth"></td></tr>
+          <tr><td class="col-label">その他</td><td id="p-cleanOther"></td></tr>
+        </table>
+
+        <table class="print-table print-table-fixed">
+          <tr><th colspan="2" class="section-title">言葉</th></tr>
+          <tr><td class="col-label">言葉の様子</td><td id="p-wordStyle"></td></tr>
+          <tr><td class="col-label">その他</td><td id="p-wordOther"></td></tr>
+        </table>
+
+        <table class="print-table print-table-fixed">
+          <tr><th colspan="2" class="section-title">遊び</th></tr>
+          <tr><td class="col-label">遊び環境</td><td id="p-playEnv"></td></tr>
+          <tr><td class="col-label">遊び方</td><td id="p-playStyle"></td></tr>
+          <tr><td class="col-label">片付け</td><td id="p-cleanup"></td></tr>
+          <tr><td class="col-label">好きな遊び</td><td id="p-favoritePlay"></td></tr>
+          <tr><td class="col-label">その他</td><td id="p-playOther"></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <table class="print-table">
+      <tr><th class="section-title alert-title">アレルギーについて</th></tr>
+      <tr><td id="p-allergy" class="allergy-content"></td></tr>
+    </table>
+
+    <table class="print-table">
+      <tr><th class="section-title">保護者から（性格、気を付けていること等）</th></tr>
+      <tr><td id="p-parentNotes" class="notes-content"></td></tr>
+    </table>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

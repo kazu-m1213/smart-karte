@@ -1,0 +1,104 @@
+body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; background-color: #f0f4f8; color: #333; margin: 0; padding: 20px; }
+h1 { font-size: 22px; text-align: center; color: #2c3e50; margin-bottom: 5px; }
+p.subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 20px; }
+
+form { background-color: #ffffff; max-width: 600px; margin: 0 auto; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+
+/* 必須項目の注記 */
+.required-note { text-align: right; color: #e53e3e; font-size: 13px; margin-bottom: 10px; }
+
+fieldset { border: 2px solid #cbd5e0; border-radius: 8px; padding: 15px; margin-bottom: 20px; background-color: #f8fafc; }
+legend { font-weight: bold; color: #2b6cb0; background: #e2e8f0; padding: 4px 12px; border-radius: 20px; font-size: 14px; border: 1px solid #cbd5e0; }
+
+label { font-weight: bold; font-size: 14px; display: block; margin-top: 15px; margin-bottom: 5px; color: #4a5568; }
+
+/* スマートな必須マーク（CSSで自動付与） */
+label.required::after { content: " *"; color: #e53e3e; font-size: 16px; vertical-align: middle; }
+
+.inline-input { display: inline-block; width: auto; margin-right: 10px; }
+.flex-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 5px; }
+
+input[type="text"], input[type="number"], input[type="time"], select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e0; border-radius: 6px; box-sizing: border-box; font-size: 16px; background-color: #ffffff; }
+
+select.short, input.short { width: 80px; display: inline-block; }
+.flex-expand { flex: 1; min-width: 120px; }
+
+.checkbox-group, .radio-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 5px; margin-bottom: 10px; }
+.checkbox-group label, .radio-group label, .flex-row label { margin: 0; font-weight: normal; display: inline-flex; align-items: center; cursor: pointer; font-size: 15px; }
+
+input[type="radio"], input[type="checkbox"] { margin-right: 5px; transform: scale(1.2) translateY(-1px); }
+
+button { width: 100%; padding: 16px; background-color: #3182ce; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 20px; cursor: pointer; box-shadow: 0 4px 6px rgba(49, 130, 206, 0.2); }
+button:hover { background-color: #2b6cb0; }
+
+.checkbox-column { display: flex; flex-direction: column; gap: 8px; margin-top: 5px; margin-bottom: 10px; }
+.checkbox-column label { margin: 0; font-weight: normal; display: inline-flex; align-items: center; cursor: pointer; font-size: 15px; }
+
+/* =========================================================
+   印刷用レイアウト（A4・モノクロ最適化・絶対1ページ収束）
+========================================================= */
+#printArea { display: none; }
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  
+  /* フォームと背景色を消す */
+  body { background-color: white; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 9pt; line-height: 1.25; }
+  #formArea { display: none !important; }
+  
+  /* 印刷エリアを表示し、A4の高さ(約277mm)に固定して絶対溢れさせない */
+  #printArea { 
+    display: flex; 
+    flex-direction: column; 
+    width: 100%; 
+    height: 277mm; 
+    box-sizing: border-box; 
+    overflow: hidden; 
+    color: #000;
+  }
+  
+  /* ヘッダー周り（固定高） */
+  .print-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #000; padding-bottom: 4px; margin-bottom: 6px; height: 10mm; }
+  .print-title { margin: 0; font-size: 14pt; letter-spacing: 2px; display: inline-block; }
+  .print-subtitle { font-size: 11pt; font-weight: normal; margin-left: 10px; letter-spacing: 0; }
+  .print-meta { font-size: 9pt; }
+  .p-school-name { font-weight: bold; margin-right: 15px; font-size: 11pt; }
+  
+  /* テーブル共通スタイル */
+  .print-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+  .print-table th, .print-table td { border: 1px solid #333; padding: 4px; vertical-align: top; } /* 回答部分は上揃えにして間延びを防ぐ */
+  .print-table th { background-color: #eaeaea; font-weight: bold; text-align: left; vertical-align: middle; }
+  .print-table-fixed { table-layout: fixed; word-wrap: break-word; } /* はみ出し防止 */
+  
+  /* 行が不必要に伸びるのを防ぐ基本設定 */
+  .print-table tr { height: 1%; }
+
+  /* 基本情報テーブルは中央揃えを維持し、園児名を目立たせる */
+  .basic-info td { vertical-align: middle !important; padding-top: 3px !important; }
+  .basic-info #p-name { font-size: 12pt; font-weight: bold; letter-spacing: 1px; }
+  .bold-text { font-weight: bold; font-size: 10pt; }
+  
+  /* セクションタイトルの上線を少し太くしてブロックの塊感を強調 */
+  .section-title { background-color: #ccc !important; font-size: 10pt; text-align: center !important; letter-spacing: 1px; padding: 2px !important; vertical-align: middle !important; border-top: 2px solid #333 !important; }
+  
+  /* 2カラム（左右配置）の中央エリア */
+  .print-columns { flex: 1; display: flex; justify-content: space-between; gap: 6mm; margin-bottom: 6px; }
+  .print-col { width: 48%; display: flex; flex-direction: column; }
+  
+  /* ★表の結合と下端揃えのロジック */
+  .print-col .print-table { margin-bottom: -1px; } /* 表と表の隙間をなくし線を重ねて1つの大きな表にする */
+  .print-col .print-table:last-child { flex-grow: 1; margin-bottom: 0; } /* 最後の表が下まで伸びる */
+  .print-col .print-table:last-child tr:last-child { height: 100%; } /* 最後の行(その他)が余白を全て吸収し左右の高さを完全に合わせる */
+
+  /* ラベル部分：幅を26%にスリム化し、回答枠を広げる */
+  .col-label { width: 26%; background-color: #f7f7f7; font-weight: bold; font-size: 8.5pt; vertical-align: middle !important; }
+  
+  /* 箇条書き用のスタイル（美しいぶら下がりインデント） */
+  .print-list-item { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 2px; line-height: 1.35; }
+
+  /* アレルギー・特記事項（下部固定エリア） */
+  .alert-title { background-color: #333 !important; color: #fff !important; }
+  /* アレルギーの回答文字を大きくし、余白を持たせて視認性を上げる */
+  .allergy-content { font-weight: bold; font-size: 11pt; height: 12mm; vertical-align: top !important; padding: 6px 8px !important; }
+  .notes-content { height: 25mm; vertical-align: top !important; }
+}
